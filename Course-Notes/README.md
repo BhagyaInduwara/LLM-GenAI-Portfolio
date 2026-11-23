@@ -18,4 +18,3 @@ Each week folder also has a `resources/` folder with the lecturer's slides and l
 - [logs/](logs/) — daily log entries. Create a new one with `python Course-Notes/scripts/new_log.py --topic "..."` (run from the repo root); it also links the entry in the main README.
 - [references/reading-list.md](references/reading-list.md) — reading list
 - [templates/](templates/) — templates for log entries and lab READMEs
-- [planned-additions.md](planned-additions.md) — sections that will be added once there's content for them

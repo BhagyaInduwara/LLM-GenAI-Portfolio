@@ -27,5 +27,13 @@ checkpoints/
 Thumbs.db
 
 # Lecturer's original materials (kept locally, not committed)
-Resources/
+Course-Notes/*/resources/
 Course-Notes/assessment/
+
+# Generated vector stores (rebuild with ingest.py)
+chroma_db/
+
+# Lab 06 agent: local memory database and Google OAuth secrets
+*.db
+credentials.json
+token.json

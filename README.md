@@ -15,7 +15,7 @@ Module: PUSL3205 — Large Language Models and Generative AI · NSBM Green Unive
 | 03 | [Tiny Transformer](Lab-03-Tiny-Transformer/README.md) | Build and train a tiny Transformer LLM ([notebooks](Lab-03-Tiny-Transformer/notebooks/)) | ⬜ |
 | 04 | [Fine-Tuning](Lab-04-Fine-Tune/README.md) | Fine-tuning with LoRA/QLoRA ([notebooks](Lab-04-Fine-Tune/notebooks/)) | ⬜ |
 | 05 | [RAG Pipeline](Lab-05-RAG-Pipeline/README.md) | Local RAG app with reranking + multilingual RAG evaluation ([code](Lab-05-RAG-Pipeline/notebooks/)) | ⬜ |
-| 06 | [AI Agents](Lab-06-AI-Agents/README.md) | Not started yet | ⬜ |
+| 06 | [AI Agents](Lab-06-AI-Agents/README.md) | Tool-using agents with memory, RAG and Google Calendar ([notebooks](Lab-06-AI-Agents/notebooks/)) | ⬜ |
 
 Overall reflection: [Final-Reflection.md](Final-Reflection.md)
 
