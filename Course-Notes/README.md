@@ -9,8 +9,9 @@ Everything that isn't a lab deliverable: weekly lecture notes, reflections, the 
 | 3 | LLM Internals and Pre-training | [notes.md](week-03-llm-internals-and-pretraining/notes.md) | [reflection.md](week-03-llm-internals-and-pretraining/reflection.md) | [Lab 03](../Lab-03-Tiny-Transformer/README.md) |
 | 4 | Fine-Tuning LLMs with LoRA/QLoRA | [notes.md](week-04-fine-tuning-lora-qlora/notes.md) | [reflection.md](week-04-fine-tuning-lora-qlora/reflection.md) | [Lab 04](../Lab-04-Fine-Tune/README.md) |
 | 5 | RAG Architecture | [notes.md](week-05-rag-architecture/notes.md) | [reflection.md](week-05-rag-architecture/reflection.md) | [Lab 05](../Lab-05-RAG-Pipeline/README.md) |
+| 6 | AI Agents | [notes.md](week-06-ai-agents/notes.md) | [reflection.md](week-06-ai-agents/reflection.md) | [Lab 06](../Lab-06-AI-Agents/README.md) |
 
-Each week folder also has a `resources/` folder with the lecturer's slides and lab sheets. These are kept locally and not committed.
+Each week folder also has a `resources/` folder with the lecturer's slides and lab sheets. The module's assessment brief is in `assessment/`. These are kept locally and not committed.
 
 ## Also here
 

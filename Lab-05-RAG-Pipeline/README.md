@@ -15,6 +15,7 @@
 
 ## Resources (from lecturer)
 
+- [Week 5.pdf](../Course-Notes/week-05-rag-architecture/resources/Week%205.pdf) — Lesson 5 slides, "Grounding LLMs with External Knowledge": why LLMs need external knowledge, the RAG pipeline (indexing, retrieval, augmentation, generation), chunking and embedding-based search, and retrieval trade-offs.
 - [Lab sheet 5.pdf](../Course-Notes/week-05-rag-architecture/resources/Lab%20sheet%205.pdf) — Lab sheet: set up a local RAG stack (LangChain + Ollama + ChromaDB + Streamlit) and extend it; plus a group activity on advanced RAG architectures.
 
 ## What the Week 5 lab involves

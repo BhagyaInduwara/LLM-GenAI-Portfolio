@@ -15,6 +15,7 @@
 
 ## Resources (from lecturer)
 
+- [Week 4.pdf](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/Week%204.pdf) — Lesson 4 slides: foundation models, prompt engineering, and adapting LLMs with fine-tuning.
 - [Lab sheet 4.pdf](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/Lab%20sheet%204.pdf) — Lab sheet: fine-tune a small LLM with LoRA/QLoRA.
 - [fine_tune_generative_models.ipynb](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/fine_tune_generative_models.ipynb) — Lecturer-provided reference notebook for the lab.
 
