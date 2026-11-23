@@ -1,4 +1,4 @@
-# LLM & GenAI Portfolio — Bhagya Induwara
+# LLM Practical Portfolio — Bhagya Induwara
 
 Module: PUSL3205 — Large Language Models and Generative AI · NSBM Green University
 
@@ -6,24 +6,27 @@ Module: PUSL3205 — Large Language Models and Generative AI · NSBM Green Unive
 
 <!-- A couple of sentences about you and this module — fill this in. -->
 
-## Progress
+## Labs
 
-| Week | Topic | Notes | Lab | Reflection | Status |
-|------|-------|-------|-----|------------|--------|
-| 1 | [NLP Foundations](weeks/week-01-nlp-foundations/README.md) | [notes](weeks/week-01-nlp-foundations/notes.md) | [lab](weeks/week-01-nlp-foundations/lab/) | [reflection](weeks/week-01-nlp-foundations/reflection.md) | ⬜ |
-| 2 | [Transformers and Attention](weeks/week-02-transformers-and-attention/README.md) | [notes](weeks/week-02-transformers-and-attention/notes.md) | [lab](weeks/week-02-transformers-and-attention/lab/) | [reflection](weeks/week-02-transformers-and-attention/reflection.md) | ⬜ |
-| 3 | [LLM Internals and Pre-training](weeks/week-03-llm-internals-and-pretraining/README.md) | [notes](weeks/week-03-llm-internals-and-pretraining/notes.md) | [lab](weeks/week-03-llm-internals-and-pretraining/lab/) | [reflection](weeks/week-03-llm-internals-and-pretraining/reflection.md) | ⬜ |
-| 4 | [Fine-Tuning LLMs with LoRA/QLoRA](weeks/week-04-fine-tuning-lora-qlora/README.md) | [notes](weeks/week-04-fine-tuning-lora-qlora/notes.md) | [lab](weeks/week-04-fine-tuning-lora-qlora/lab/) | [reflection](weeks/week-04-fine-tuning-lora-qlora/reflection.md) | ⬜ |
-| 5 | [RAG Architecture](weeks/week-05-rag-architecture/README.md) | [notes](weeks/week-05-rag-architecture/notes.md) | [lab](weeks/week-05-rag-architecture/lab/) | [reflection](weeks/week-05-rag-architecture/reflection.md) | ⬜ |
+| Lab | Topic | What's in it | Status |
+|-----|-------|--------------|--------|
+| 01 | [Machine Learning](Lab-01-Machine-Learning/README.md) | Sentiment analysis with traditional ML ([notebook](Lab-01-Machine-Learning/notebook/)) | ⬜ |
+| 02 | [LLMs in Everyday Life](Lab-02-LLM-Everyday-Life/README.md) | Group activity: PackWise app concept ([group activity](Lab-02-LLM-Everyday-Life/group-activity/)) | ⬜ |
+| 03 | [Tiny Transformer](Lab-03-Tiny-Transformer/README.md) | Build and train a tiny Transformer LLM ([notebooks](Lab-03-Tiny-Transformer/notebooks/)) | ⬜ |
+| 04 | [Fine-Tuning](Lab-04-Fine-Tune/README.md) | Fine-tuning with LoRA/QLoRA ([notebooks](Lab-04-Fine-Tune/notebooks/)) | ⬜ |
+| 05 | [RAG Pipeline](Lab-05-RAG-Pipeline/README.md) | Local RAG app with reranking + multilingual RAG evaluation ([code](Lab-05-RAG-Pipeline/notebooks/)) | ⬜ |
+| 06 | [AI Agents](Lab-06-AI-Agents/README.md) | Not started yet | ⬜ |
 
-## Coursework
+Overall reflection: [Final-Reflection.md](Final-Reflection.md)
 
-No assessed coursework piece has been assigned yet. See [planned-additions.md](planned-additions.md) for what will go here (and in `experiments/` and `assets/`) once there's something to add.
+## Course notes
+
+Weekly lecture notes, reflections, lecturer resources, the daily log and the reading list are in [Course-Notes/](Course-Notes/README.md).
 
 ## Daily Log
 
 <!-- LOG-START -->
-- [2026-10-15](logs/2026-10-15.md) — Set up portfolio repo structure; organised Weeks 1-3 resources and wrote week READMEs
+- [2026-10-15](Course-Notes/logs/2026-10-15.md) — Set up portfolio repo structure; organised Weeks 1-3 resources and wrote week READMEs
 <!-- LOG-END -->
 
 ## Skills & Tools
@@ -32,13 +35,6 @@ No assessed coursework piece has been assigned yet. See [planned-additions.md](p
 - NLTK, scikit-learn
 - Pandas, NumPy, Matplotlib, Seaborn
 - PyTorch
-- Hugging Face Datasets
-- Gradio
-
-## Reading List
-
-See [references/reading-list.md](references/reading-list.md).
-
-## Notes Index
-
-See [NOTES.md](NOTES.md) for quick links to every week's notes.
+- Hugging Face Datasets, Transformers, PEFT (LoRA/QLoRA)
+- Gradio, Streamlit
+- LangChain, Ollama, ChromaDB, sentence-transformers
