@@ -52,6 +52,8 @@ Notebook: [notebooks/fine_tuning_lora_qlora_complete.ipynb](notebooks/fine_tunin
 
 **BLEU** (first two questions vs reference answers): original **1.83** → fine-tuned **9.99**.
 
+![BLEU before vs after fine-tuning](screenshots/bleu_before_after.png)
+
 ## Observations
 
 1. **Fine-tuning changed the model's *behaviour* more than its *knowledge*.** After only 12 steps, it stopped
@@ -88,8 +90,3 @@ Notebook: [notebooks/fine_tuning_lora_qlora_complete.ipynb](notebooks/fine_tunin
 ## Notes and reflection
 
 - [notes.md](../Course-Notes/week-04-fine-tuning-lora-qlora/notes.md) · [reflection.md](../Course-Notes/week-04-fine-tuning-lora-qlora/reflection.md)
-
-## AI use declaration
-
-The code changes and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This
-must be declared in the Generative AI Declaration submitted with the portfolio.

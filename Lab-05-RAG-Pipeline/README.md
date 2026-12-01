@@ -67,6 +67,8 @@ Both answers match the source PDFs. The third question isn't covered by the docu
 | multilingual-e5-small | translated query | **0.93** | 0.36 | **0.93** |
 | qwen3-embedding:0.6b | direct (cross-lingual) | 0.89 | 0.39 | 0.51 |
 
+![Retrieval MRR by language and setup](screenshots/multilingual_mrr.png)
+
 <!-- Add a screenshot of the Streamlit upload app (python -m streamlit run app.py) to screenshots/. -->
 
 ## Observations
@@ -101,8 +103,3 @@ Both answers match the source PDFs. The third question isn't covered by the docu
 ## Notes and reflection
 
 - [notes.md](../Course-Notes/week-05-rag-architecture/notes.md) · [reflection.md](../Course-Notes/week-05-rag-architecture/reflection.md)
-
-## AI use declaration
-
-The code and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This must be
-declared in the Generative AI Declaration submitted with the portfolio.

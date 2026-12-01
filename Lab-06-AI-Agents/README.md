@@ -189,8 +189,3 @@ Open the notebooks in order. Notebook 01 types into Calculator and Notepad, so d
 ## Notes and reflection
 
 - [notes.md](../Course-Notes/week-06-ai-agents/notes.md) · [reflection.md](../Course-Notes/week-06-ai-agents/reflection.md)
-
-## AI use declaration
-
-The code and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This must be
-declared in the Generative AI Declaration submitted with the portfolio.

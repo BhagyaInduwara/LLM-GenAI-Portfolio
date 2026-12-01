@@ -48,8 +48,3 @@ Storing *more* memory made the agent *worse* at recalling a name. None of these 
 - Try a larger model (7–8B) to see how much of the agents' fragility is caused by model size.
 - Build the n8n Intelligent University Assistant, with a human-approval step before any irreversible action.
 - Improve RAG at the root: section-based chunking and hybrid BM25 + dense retrieval.
-
-## AI use declaration
-
-Code and documentation in this portfolio were written with help from Claude (Anthropic), an AI assistant. This is
-declared in the Generative AI Declaration submitted with the portfolio.

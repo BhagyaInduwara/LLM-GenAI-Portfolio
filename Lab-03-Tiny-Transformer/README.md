@@ -100,8 +100,3 @@ lecturer's reference notebook.
 ## Notes and reflection
 
 - [notes.md](../Course-Notes/week-03-llm-internals-and-pretraining/notes.md) · [reflection.md](../Course-Notes/week-03-llm-internals-and-pretraining/reflection.md)
-
-## AI use declaration
-
-The code changes and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This
-must be declared in the Generative AI Declaration submitted with the portfolio.

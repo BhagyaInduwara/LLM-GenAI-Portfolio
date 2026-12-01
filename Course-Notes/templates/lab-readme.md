@@ -17,5 +17,3 @@ Sections follow the P1 Practical brief: Laboratory Session, Objective, Tasks and
 ## Learning outcomes
 
 ## Resources (from lecturer)
-
-## AI use declaration

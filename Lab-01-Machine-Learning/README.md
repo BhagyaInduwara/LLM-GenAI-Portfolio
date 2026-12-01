@@ -86,8 +86,3 @@ Charts: [label distribution](screenshots/label_distribution.png), [confusion mat
 ## Notes and reflection
 
 - [notes.md](../Course-Notes/week-01-nlp-foundations/notes.md) · [reflection.md](../Course-Notes/week-01-nlp-foundations/reflection.md)
-
-## AI use declaration
-
-The code and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This must be
-declared in the Generative AI Declaration submitted with the portfolio.
