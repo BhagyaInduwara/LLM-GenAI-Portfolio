@@ -1,48 +1,95 @@
-# Week 4 — Fine-Tuning LLMs with LoRA/QLoRA
+# Lab 04 — Fine-Tuning an LLM with LoRA
 
-**Module:** PUSL3205 — Large Language Models and Generative AI
-**Topic:** Parameter-efficient fine-tuning of a small instruction-tuned LLM
+## Laboratory session
 
-## Key concepts covered
+**Lab 04:** Fine-tuning a generative model with LoRA / QLoRA · **Module:** PUSL3205 — Large Language Models and Generative AI · **Week 4:** Fine-tuning LLMs
 
-- **Why fine-tune at all** — adapting a general-purpose pretrained LLM to answer questions about a specific, narrow domain (e.g. a shop's own products/policies) rather than prompting alone.
-- **Parameter-Efficient Fine-Tuning (PEFT)** — instead of updating all of a model's weights, only train a small number of extra parameters, which is far cheaper and faster.
-- **LoRA (Low-Rank Adaptation)** — freezes the original model weights and injects small trainable "adapter" matrices into specific layers (attention projections, feed-forward projections); here only ~0.9% of the model's parameters are actually trained.
-- **QLoRA** — the same idea as LoRA, but the frozen base model is loaded in 4-bit quantized form first, so it fits on smaller/cheaper GPUs.
-- **Chat templates** — formatting question/answer pairs into the model's expected conversation format (`<|im_start|>user ... <|im_end|>`) so it fine-tunes correctly for instruction-following.
-- **Supervised fine-tuning (SFT)** — training the model on input→output pairs using Hugging Face TRL's `SFTTrainer`.
-- **Evaluating a fine-tune** — comparing the base model's answers against the fine-tuned model's answers on the same held-out questions, including BLEU score as one (limited) quantitative measure.
+## Objective
+
+Adapt a pre-trained instruction model to one specific domain, the fictional university shop "Campus Essentials",
+using **parameter-efficient fine-tuning (LoRA)**. Train only a small set of added weights instead of the whole model,
+then compare the original and fine-tuned models on questions that were *not* in the training data.
+
+## Tasks and implementation
+
+Notebook: [notebooks/fine_tuning_lora_qlora_complete.ipynb](notebooks/fine_tuning_lora_qlora_complete.ipynb). It covers all 8 lab-sheet steps:
+
+| Step | Implementation |
+|---|---|
+| 1. Install | `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `bitsandbytes` |
+| 2. GPU check | No GPU on this laptop, so training ran on the CPU in float32. QLoRA's 4-bit quantisation (`bitsandbytes`) needs a CUDA GPU, so plain LoRA was used. |
+| 3. Model | `Qwen/Qwen2.5-0.5B-Instruct`: 494M parameters, small enough to train on a CPU |
+| 4. Dataset | **30** question/answer pairs about Campus Essentials (products, prices, opening hours, discounts, exchanges, reservations). The lecturer's reference had 10; the lab sheet asks for at least 30. |
+| 5. Format | Each pair wrapped in the model's chat template (`<\|im_start\|>user … <\|im_end\|>`) |
+| 6. LoRA | `LoraConfig(r=8, lora_alpha=16, dropout=0.05)` on the attention (`q/k/v/o_proj`) and feed-forward (`gate/up/down_proj`) layers |
+| 7. Train | TRL `SFTTrainer`: 3 epochs, batch 2 × gradient accumulation 4, learning rate 2e-4, gradient checkpointing |
+| 8. Compare | Original vs fine-tuned model on 4 held-out questions, plus BLEU against reference answers |
+
+**Bugs I fixed:**
+- **The comparison was not a real before/after.** `PeftModel.from_pretrained(base_model, …)` injects the LoRA layers
+  into `base_model` *itself*, so when the "original" answers were generated afterwards, they came from the fine-tuned
+  model too. The lecturer's reference notebook has the same order. The original answers are now generated *before*
+  the adapter is loaded.
+- **The reload crashed on CPU.** The trainer still held the training model in memory, and reloading with
+  `device_map="auto"` on a CPU with little free RAM left some weights as empty "meta" tensors ("Cannot copy out of
+  meta tensor"). The trainer is now deleted first, and `device_map="auto"` is used only on a GPU.
+
+## Results and evidence
+
+**Training** (outputs saved in the notebook)
+- Trainable parameters: **4,399,104 of 498,431,872 (0.88%)**. LoRA trains less than 1% of the model.
+- 12 optimisation steps (30 examples × 3 epochs ÷ effective batch 8); **training loss 2.04**; about 3–4 minutes on CPU.
+- The saved adapter is a few MB, compared with about 1 GB for the full model.
+
+**Original vs fine-tuned** on held-out questions (none of these are in the training data):
+
+| Question | Original model | Fine-tuned model | Correct? |
+|---|---|---|---|
+| Do you sell laptop chargers? | "As an AI language model, I don't have the ability to sell physical products…" | "Yes, we sell laptop chargers." | ❌ Invented. The data only mentions laptop *bags and sleeves*. |
+| Can I buy stationery and textbooks from the same shop? | "Yes… Stationery and textbooks are typically sold in the same store…" (long, generic) | "Yes, you can buy stationery and textbooks from the same shop." | ✅ Both are sold at Campus Essentials |
+| Is there parking available near the shop? | "…I don't have access to real-time information about parking…" | "Yes, there is parking available near the shop." | ❌ Invented. Parking isn't in the data. |
+| Do you offer refunds, or only exchanges? | "As an AI language model, I don't offer refunds or exchanges…" | "We do not offer refunds." | ⚠️ Plausible (the data only mentions exchanges) but never stated |
+
+**BLEU** (first two questions vs reference answers): original **1.83** → fine-tuned **9.99**.
+
+## Observations
+
+1. **Fine-tuning changed the model's *behaviour* more than its *knowledge*.** After only 12 steps, it stopped
+   answering as "an AI language model" and replied briefly and confidently as the shop, matching the style of the
+   training answers.
+2. **It also learned to be confident about things it doesn't know.** Every training answer was a short, confident
+   shop answer, so it answered "Yes" to chargers and parking, which aren't in the data. The original model's "I don't
+   know" was more honest. In a real shop, these hallucinations would mislead customers. Questions the model can't
+   answer need examples in the training data showing it saying so, or a RAG system (Lab 05) that grounds answers in
+   real documents.
+3. **BLEU went up even though one of the two scored answers is factually wrong.** "Yes, we sell laptop chargers" shares
+   more words with the reference ("Laptop chargers are not currently stocked…") than the original's long reply does.
+   BLEU measures word overlap, not truth, so automatic metrics alone can't evaluate this task. It needs fact-checking
+   or human evaluation.
+4. **LoRA makes fine-tuning possible on a laptop.** Training 0.88% of the weights took about 4 minutes on a CPU, with
+   no GPU, and the adapter is tiny. QLoRA would cut memory further, but its 4-bit quantisation needs a CUDA GPU.
+5. **30 examples is very little data.** The model copied the answer *style* but couldn't learn the boundaries of what
+   the shop does and doesn't offer.
+
+## Learning outcomes
+
+- The difference between pre-training and fine-tuning, and why parameter-efficient methods (LoRA, QLoRA) are used instead of full fine-tuning.
+- How LoRA works in practice: frozen base weights plus small trainable low-rank matrices on the attention and feed-forward layers.
+- Preparing instruction data with chat templates, and training with Hugging Face PEFT and TRL's `SFTTrainer`.
+- Evaluating on held-out questions, and seeing why a metric like BLEU can reward a wrong answer.
+- That fine-tuning on a small dataset mainly teaches style and format. For factual knowledge, RAG is the more reliable tool.
 
 ## Resources (from lecturer)
 
 - [Week 4.pdf](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/Week%204.pdf) — Lesson 4 slides: foundation models, prompt engineering, and adapting LLMs with fine-tuning.
 - [Lab sheet 4.pdf](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/Lab%20sheet%204.pdf) — Lab sheet: fine-tune a small LLM with LoRA/QLoRA.
-- [fine_tune_generative_models.ipynb](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/fine_tune_generative_models.ipynb) — Lecturer-provided reference notebook for the lab.
+- [fine_tune_generative_models.ipynb](../Course-Notes/week-04-fine-tuning-lora-qlora/resources/fine_tune_generative_models.ipynb) — Lecturer's reference notebook.
 
-## What the Week 4 lab involves
+## Notes and reflection
 
-1. Install `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `bitsandbytes`.
-2. Check what GPU is available and why it matters for fine-tuning.
-3. Pick a small instruction-tuned model that fits the available GPU (e.g. `Qwen/Qwen2.5-0.5B-Instruct` or `HuggingFaceTB/SmolLM2-360M-Instruct`).
-4. Build a small dataset of at least 30 question/answer pairs about one specific domain (the example notebook uses a fictional university shop, "Campus Essentials").
-5. Configure LoRA (or QLoRA with 4-bit quantization if GPU memory is limited) using the PEFT library.
-6. Fine-tune with a supervised fine-tuning workflow (TRL's `SFTTrainer`).
-7. Test the original model and the fine-tuned model on the same questions, including questions **not** in the training set, and compare the answers.
+- [notes.md](../Course-Notes/week-04-fine-tuning-lora-qlora/notes.md) · [reflection.md](../Course-Notes/week-04-fine-tuning-lora-qlora/reflection.md)
 
-## Explaining the lecturer's code: `fine_tune_generative_models.ipynb`
+## AI use declaration
 
-1. **Install libraries & check the GPU** — installs `transformers`, `datasets`, `peft`, `trl`, `accelerate`, `bitsandbytes`, then checks `torch.cuda.is_available()` and prints the GPU name/memory (a Tesla T4 with ~14.6 GB in this run). A GPU is needed because fine-tuning means repeated forward+backward passes through a model with hundreds of millions of parameters — far too slow on CPU.
-2. **Build the dataset** — a small Python list of `{"question": ..., "answer": ...}` dicts about a fictional shop ("Campus Essentials"), turned into a Hugging Face `Dataset` with `Dataset.from_list(data)`.
-3. **Load the base model** — `AutoTokenizer`/`AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")`. This is the same "tokenizer + stack of Transformer blocks + LM head" structure from Week 3, just a real pretrained 0.5-billion-parameter model instead of a tiny from-scratch one.
-4. **Format with a chat template** — `tokenizer.apply_chat_template(...)` wraps each question/answer pair in the model's expected `<|im_start|>role ... <|im_end|>` format, so the model is fine-tuned on examples that look exactly like the conversations it will see at inference time.
-5. **Configure LoRA** — `LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], ...)` targets the attention projection layers (`q/k/v/o_proj` — directly the Query/Key/Value/Output matrices from the Week 2 attention lecture) and the feed-forward layers (`gate/up/down_proj`), adding small trainable low-rank matrices to each. `get_peft_model(model, lora_config)` then freezes everything else — the printout shows only ~0.88% of all parameters are trainable.
-6. **Train with `SFTTrainer`** — `SFTConfig` sets training hyperparameters (3 epochs, small batch size, learning rate `2e-4`, FP16 precision), and `SFTTrainer(...).train()` runs the actual training loop (forward pass → loss → backward pass → weight update), the same cycle described in Week 2's backpropagation slides, just handled automatically by the TRL library instead of a hand-written loop.
-7. **Save the adapter** — `trainer.model.save_pretrained(output_dir)` saves only the small LoRA adapter weights (a few MB), not a full copy of the base model — one of the main benefits of PEFT.
-8. **Compare base vs. fine-tuned** — reloads the base model fresh, loads the fine-tuned version with `PeftModel.from_pretrained(base_model, output_dir)`, and asks both the same held-out questions (not seen during training) via a shared `generate_answer()` helper, printing both answers side by side in a pandas DataFrame.
-9. **BLEU score** — `sacrebleu.corpus_bleu(...)` scores each model's answers against reference answers as one rough, automatic way to compare output quality (low scores here reflect how little data — only 10–30 examples — the model was fine-tuned on).
-
-## My work
-
-- [notes.md](../Course-Notes/week-04-fine-tuning-lora-qlora/notes.md) — my notes
-- [notebooks/fine_tuning_lora_qlora_complete.ipynb](notebooks/fine_tuning_lora_qlora_complete.ipynb) — my completed version of the lab, built against Lab sheet 4's checklist: all 8 steps covered, including the GPU question answered in a markdown cell and the dataset expanded to the required 30 question/answer pairs (the lecturer's reference notebook only had 10). Not yet run — open it in Colab with a GPU runtime and run it top to bottom.
-- [reflection.md](../Course-Notes/week-04-fine-tuning-lora-qlora/reflection.md) — my reflection
+The code changes and documentation in this lab were written with help from Claude (Anthropic), an AI assistant. This
+must be declared in the Generative AI Declaration submitted with the portfolio.

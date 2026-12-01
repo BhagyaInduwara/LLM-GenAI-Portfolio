@@ -87,7 +87,10 @@ A better translator would probably make translation work for Sinhala too. Option
 
 ### Answer generation
 
-<!-- ANSWERS -->
+This evaluation measures **retrieval** only. `python evaluate.py --answers` also generates answers in all three
+languages with the best setup (results go to `results/answers.md`), but it takes over 10 minutes on CPU and hasn't
+been run for this report. Llama 3.2 3B doesn't officially support Sinhala or Tamil, so expect weak answers in those
+languages even when retrieval finds the right chunk.
 
 ## How to run
 

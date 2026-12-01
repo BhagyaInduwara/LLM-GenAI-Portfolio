@@ -10,12 +10,12 @@ Module: PUSL3205 — Large Language Models and Generative AI · NSBM Green Unive
 
 | Lab | Topic | What's in it | Status |
 |-----|-------|--------------|--------|
-| 01 | [Machine Learning](Lab-01-Machine-Learning/README.md) | Sentiment analysis with traditional ML ([notebook](Lab-01-Machine-Learning/notebook/)) | ⬜ |
-| 02 | [LLMs in Everyday Life](Lab-02-LLM-Everyday-Life/README.md) | Group activity: PackWise app concept ([group activity](Lab-02-LLM-Everyday-Life/group-activity/)) | ⬜ |
-| 03 | [Tiny Transformer](Lab-03-Tiny-Transformer/README.md) | Build and train a tiny Transformer LLM ([notebooks](Lab-03-Tiny-Transformer/notebooks/)) | ⬜ |
-| 04 | [Fine-Tuning](Lab-04-Fine-Tune/README.md) | Fine-tuning with LoRA/QLoRA ([notebooks](Lab-04-Fine-Tune/notebooks/)) | ⬜ |
-| 05 | [RAG Pipeline](Lab-05-RAG-Pipeline/README.md) | Local RAG app with reranking + multilingual RAG evaluation ([code](Lab-05-RAG-Pipeline/notebooks/)) | ⬜ |
-| 06 | [AI Agents](Lab-06-AI-Agents/README.md) | Tool-using agents with memory, RAG and Google Calendar ([notebooks](Lab-06-AI-Agents/notebooks/)) | ⬜ |
+| 01 | [Machine Learning](Lab-01-Machine-Learning/README.md) | Sentiment analysis with traditional ML ([notebook](Lab-01-Machine-Learning/notebook/)) | ✅ Done |
+| 02 | [LLMs in Everyday Life](Lab-02-LLM-Everyday-Life/README.md) | Group activity: PackWise app concept ([group activity](Lab-02-LLM-Everyday-Life/group-activity/)) | ⏳ Group material to add |
+| 03 | [Tiny Transformer](Lab-03-Tiny-Transformer/README.md) | Build and train a tiny Transformer LLM ([notebooks](Lab-03-Tiny-Transformer/notebooks/)) | ✅ Done |
+| 04 | [Fine-Tuning](Lab-04-Fine-Tune/README.md) | Fine-tuning with LoRA/QLoRA ([notebooks](Lab-04-Fine-Tune/notebooks/)) | ✅ Done |
+| 05 | [RAG Pipeline](Lab-05-RAG-Pipeline/README.md) | Local RAG app with reranking + multilingual RAG evaluation ([code](Lab-05-RAG-Pipeline/notebooks/)) | ✅ Done |
+| 06 | [AI Agents](Lab-06-AI-Agents/README.md) | Tool-using agents with memory, RAG and Google Calendar ([notebooks](Lab-06-AI-Agents/notebooks/)) | ⏳ Parts A–C done; D needs Google credentials, E (n8n) to do |
 
 Overall reflection: [Final-Reflection.md](Final-Reflection.md)
 

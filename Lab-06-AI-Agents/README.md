@@ -41,8 +41,7 @@ The LLM never runs code itself. It only sees each tool's name, docstring and arg
 
 ## Results and evidence
 
-**Part A: all 6 test queries from the lab sheet** (tested with the keyboard/window actions simulated; run the
-notebook yourself to see Calculator and Notepad open):
+**Part A: all 6 test queries from the lab sheet** (real run; outputs saved in the notebook):
 
 | # | Query | Tool chosen | Result |
 |---|---|---|---|
@@ -52,6 +51,10 @@ notebook yourself to see Calculator and Notepad open):
 | 4 | Find all PDF files in …\MSC AI | `search_files` (`*.pdf`) | Found all 5 PDFs ✅ |
 | 5 | Create a file called test.txt … with Hello World | `create_file` | File created; content verified as "Hello World" ✅ |
 | 6 | Show my computer specifications | `get_system_info` | Windows 11, Intel 4 cores / 8 threads, 15.8 GB RAM ✅ |
+
+| The agent driving Calculator ("Calculate 25 × 4") | The agent writing in Notepad |
+|---|---|
+| ![Calculator showing 25 × 4 = 100](screenshots/partA_calculator.png) | ![Notepad showing Hello Students](screenshots/partA_notepad.png) |
 
 **Part B: memory** (saved outputs are in the notebook)
 
@@ -74,7 +77,7 @@ notebook yourself to see Calculator and Notepad open):
 
 **Part D:** needs your own Google credentials (setup steps are in the notebook) and hasn't been run yet.
 
-<!-- Add screenshots to screenshots/: Calculator and Notepad being driven by the agent (Part A), and the Google Calendar events (Part D). -->
+<!-- Add a screenshot of the Google Calendar events created in Part D to screenshots/. -->
 
 ## Observations
 
@@ -91,7 +94,11 @@ notebook yourself to see Calculator and Notepad open):
    runs these calls; the `[recovered]` lines in notebook 03 show it happening.
 5. **Less retrieved context helped.** With 4 chunks the model missed the fine rule even though it was in the
    results; with 2 it found it.
-6. **Remaining errors:** the model doesn't always finish a multi-step calculation (the 10-day fine). It sometimes calls
+6. **GUI automation is risky.** The first real run of the Notepad tool typed "Hello Students" into a *different*,
+   already open document: Windows 11 Notepad reopens previous tabs, and `pyautogui` types into whatever has focus.
+   The tool now creates and opens its own new file, so the text always goes into a fresh tab. Tools that take real
+   actions need the same care as the "human-in-the-loop for irreversible actions" point in the lecture.
+7. **Remaining errors:** the model doesn't always finish a multi-step calculation (the 10-day fine). It sometimes calls
    `memory_search` when the user simply states a fact. And it read "Which year am I in?" as the calendar year (2026)
    rather than the year of study, even though memory said "third year".
 

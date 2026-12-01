@@ -16,7 +16,7 @@ one component: most of the work, and most of the failures, were in the data, ret
 | 01 | Bag-of-Words + Logistic Regression sentiment classifier | 81% accuracy; fails on negation ("not bad") | [Week 1](Course-Notes/week-01-nlp-foundations/reflection.md) |
 | 02 | PackWise product concept, with an LLM as design partner (group) | Slides, app flow, prototype | [Week 2](Course-Notes/week-02-transformers-and-attention/reflection.md) |
 | 03 | Character-level Transformer trained from scratch on TinyStories | 80k parameters, validation perplexity 4.90; story-shaped but mostly invented words | [Week 3](Course-Notes/week-03-llm-internals-and-pretraining/reflection.md) |
-| 04 | LoRA fine-tuning of Qwen2.5-0.5B on 30 shop Q&A pairs | See [Lab 04](Lab-04-Fine-Tune/README.md) | [Week 4](Course-Notes/week-04-fine-tuning-lora-qlora/reflection.md) |
+| 04 | LoRA fine-tuning of Qwen2.5-0.5B on 30 shop Q&A pairs | Trained 0.88% of the weights on a CPU; learned the shop's style but invented facts (chargers, parking); BLEU still rose from 1.83 to 9.99 | [Week 4](Course-Notes/week-04-fine-tuning-lora-qlora/reflection.md) |
 | 05 | Local RAG app (Ollama + ChromaDB), reranking, multilingual evaluation | Grounded answers; reranking improved 2 of 6; Sinhala/Tamil results depend on the embedding model | [Week 5](Course-Notes/week-05-rag-architecture/reflection.md) |
 | 06 | Tool-using agents with SQLite memory, RAG and Google Calendar | All 6 tool tests passed; needed several fixes to make a 3B model reliable | [Week 6](Course-Notes/week-06-ai-agents/reflection.md) |
 

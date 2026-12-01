@@ -56,7 +56,14 @@ lecturer's reference notebook.
 
 **Step 10: model-size experiment** (5 epochs each, same seed)
 
-<!-- EXPERIMENT -->
+| Model | Parameters | Validation loss | Perplexity | Training time |
+|---|---|---|---|---|
+| Baseline (2 layers, 2 heads, FFN 128) | 80,715 | 2.024 | 7.57 | 13 s |
+| Deeper (4 layers) | 147,659 | 1.920 | 6.82 | 24 s |
+| More heads (4 heads) | 80,715 | 2.089 | 8.08 | 14 s |
+| **Wider feed-forward (FFN 512)** | 179,787 | **1.861** | **6.43** | 24 s |
+
+**Gradio chat:** the last cell launches the chat interface at `http://127.0.0.1:7860` (output saved in the notebook).
 
 ## Observations
 
@@ -68,7 +75,12 @@ lecturer's reference notebook.
    training longer would probably help more than anything else.
 3. **Perplexity is easy to compute but hard to interpret.** 4.90 sounds good, yet the generated text is still mostly
    nonsense. It measures next-character uncertainty, not whether the text makes sense.
-4. **The causal mask is what makes it a language model.** It uses `TransformerEncoderLayer` (the BERT-style block), and
+4. **Not all extra capacity helps equally.** For the same training budget, a wider feed-forward layer gave the
+   biggest improvement (perplexity 7.57 → 6.43), and 2 more layers helped too (6.82), each at about twice the
+   training time. Splitting the same 64 dimensions into 4 heads instead of 2 made it slightly *worse* (8.08) with no
+   extra parameters: each head gets only 16 dimensions, too few to be useful on such a small model. This matches the
+   lecture's point that the feed-forward layers hold most of a Transformer's processing capacity.
+5. **The causal mask is what makes it a language model.** It uses `TransformerEncoderLayer` (the BERT-style block), and
    only the causal mask stops each position from seeing future characters, which makes it behave like a GPT-style
    decoder.
 
