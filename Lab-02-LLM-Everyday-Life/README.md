@@ -1,50 +1,70 @@
-# Week 2 — Transformers and Attention
+# Lab 02 — LLMs in Everyday Life
 
-**Module:** PUSL3205 — Large Language Models and Generative AI
-**Topic:** Neural network foundations, self-attention, and the Transformer architecture
+## Laboratory session
 
-## Key concepts covered
+**Lab 02:** AI in everyday challenges (group activity) · **Module:** PUSL3205 — Large Language Models and Generative AI · **Week 2:** Transformers and Attention
 
-- **The neuron** — `output = activation(Σ wᵢxᵢ + b)`, and why activation functions matter (ReLU, GELU, SwiGLU used in modern LLMs).
-- **MLP forward pass & backpropagation** — how a multi-layer network computes a prediction and updates its weights via the chain rule.
-- **Vanishing gradients** — why deep sigmoid/tanh networks struggle to train, and how residual connections + LayerNorm + GELU fix it.
-- **Why RNNs weren't enough** — sequential processing, no long-range memory, can't parallelise.
-- **Query, Key, Value (Q/K/V)** — the three roles every token plays in self-attention.
-- **Scaled dot-product attention & multi-head attention** — computing attention scores, softmax, and running several attention "heads" in parallel to capture different relationships (syntax, coreference, long-range dependencies).
-- **"Attention Is All You Need" (Vaswani et al., 2017)** — the paper that introduced the Transformer, replacing recurrence with self-attention entirely.
+## Objective
+
+Apply an LLM to a real everyday problem that students face, using it as a **product-development partner**:
+brainstorm, refine and present a product concept, name, key features, target user and a visual prototype. The aim is
+to practise critical thinking, problem solving and creativity, and to see how AI can be applied to a real situation.
+
+## Tasks and implementation
+
+Our group was given **Group 1: The Forgetful Student**:
+
+> University students often rush between lectures, labs, and activities. They sometimes forget important things such
+> as ID cards, chargers, USB drives, books, water bottles, or assignment materials. Design a product that helps
+> students remember and manage the things they need throughout the day.
+
+What we did:
+1. Discussed the problem and real examples from the group ([discussion-summary.md](group-activity/discussion-summary.md)).
+2. Used an LLM to generate and refine product ideas, names and features.
+3. Chose and designed **PackWise**: a smart packing companion that reads a student's timetable, builds a daily packing list from it, and reminds them before they leave.
+4. Built the deliverables: slides, an app-flow diagram and an interactive prototype.
+5. Presented the concept to the class (2–3 minutes).
+
+Group members and roles: [group-members.md](group-activity/group-members.md).
+
+## Results and evidence
+
+| Deliverable | File |
+|---|---|
+| Presentation slides | [Packwise.pptx](group-activity/Packwise.pptx) |
+| App flow diagram | [packwise_app_flow.png](group-activity/packwise_app_flow.png) |
+| Interactive prototype (open in a browser) | [PackWise App.html](group-activity/PackWise%20App.html) |
+| Product outcome (concept, features, target user) | [activity-outcomes.md](group-activity/activity-outcomes.md) |
+
+![PackWise app flow](group-activity/packwise_app_flow.png)
+
+<!-- Add screenshots of the prototype and of the LLM conversation(s) used during the activity to screenshots/. -->
+
+## Observations
+
+<!-- From your group material: what the LLM was good at (e.g. generating many ideas and names quickly), where its
+suggestions were generic or impractical and the group had to decide, and feedback from the presentation. -->
+
+## Learning outcomes
+
+- Using an LLM as a brainstorming and design partner, while keeping the decisions with the group.
+- Turning a vague everyday problem into a concrete product: target user, key features, prototype.
+- Writing effective prompts to get useful, specific ideas rather than generic ones.
+- Presenting a product concept clearly in a short time.
+
+## Lecture content: Transformers and attention
+
+The Week 2 lecture covered the neural-network foundations behind LLMs: neurons and activations, backpropagation and
+vanishing gradients, why RNNs weren't enough, **Query/Key/Value self-attention**, multi-head attention, and the
+Transformer from "Attention Is All You Need". The lecturer's example notebook (`transformer_practice.ipynb`) builds a
+tiny character-level Transformer by hand. Lab 03 builds on that directly. See [notes.md](../Course-Notes/week-02-transformers-and-attention/notes.md).
 
 ## Resources (from lecturer)
 
-- [Week 2.pdf](../Course-Notes/week-02-transformers-and-attention/resources/Week%202.pdf) — Lesson 2 slides: neural network basics, attention mechanism, multi-head attention, and an "AI in everyday challenges" product design exercise.
-- [Lab sheet 2.pdf](../Course-Notes/week-02-transformers-and-attention/resources/Lab%20sheet%202.pdf) — Group challenge cards: use an LLM as a product-development partner to design a solution to an everyday student problem.
-- [1706.03762v7.pdf](../Course-Notes/week-02-transformers-and-attention/resources/1706.03762v7.pdf) — The original "Attention Is All You Need" paper.
-- [transformer_practice.ipynb](../Course-Notes/week-02-transformers-and-attention/resources/transformer_practice.ipynb) — Lecturer-provided example notebook: a minimal Transformer block built by hand.
+- [Week 2.pdf](../Course-Notes/week-02-transformers-and-attention/resources/Week%202.pdf) — Lesson 2 slides: neural network basics, attention, multi-head attention, and the "AI in everyday challenges" exercise.
+- [Lab sheet 2.pdf](../Course-Notes/week-02-transformers-and-attention/resources/Lab%20sheet%202.pdf) — Group challenge cards (8 everyday student problems).
+- [1706.03762v7.pdf](../Course-Notes/week-02-transformers-and-attention/resources/1706.03762v7.pdf) — "Attention Is All You Need" (Vaswani et al., 2017).
 
-## What the Week 2 lab involves
+## Notes and reflection
 
-Lab sheet 2 ("AI in everyday challenges") is a group design exercise, not a coding task: each group gets a real student problem (forgetfulness, distraction, food waste, dehydration, time management, plastic waste, overloaded bags, or budgeting) and uses an LLM as a brainstorming partner to design a product concept, name, key features, target user, and a mock-up, then presents it in 2–3 minutes.
-
-## Explaining the lecturer's code: `transformer_practice.ipynb`
-
-This script builds a tiny Transformer **by hand** (rather than using a ready-made `nn.TransformerEncoderLayer`), to show what's actually happening inside self-attention. In plain terms:
-
-1. **Toy dataset** — a few repeated sentences about a cat and a dog (`"the cat sat on the mat."` etc.), tokenized **character by character** (each letter/space/punctuation mark is one token).
-2. **Embeddings** — every character gets a learned vector (`token_embedding`), and its position in the sequence gets another learned vector (`position_embedding`). These are added together so the model knows both *what* each character is and *where* it sits.
-3. **Self-attention (`nn.MultiheadAttention`)** — each position looks at every other position to decide which ones matter for predicting the next character. This is the Q/K/V mechanism from the lecture, just using PyTorch's built-in layer instead of writing the maths manually.
-4. **Causal mask** — `torch.triu(..., diagonal=1)` builds a triangular mask that blocks each position from "seeing" future characters, so the model can only use past context when predicting the next one (this is what makes it a *language model* rather than just a text encoder).
-5. **Residual connections + LayerNorm** — `self.norm1(h + a)` and `self.norm2(h + self.ffn(h))` add the attention/feed-forward output back onto the input before normalising, exactly the "residuals + LayerNorm" fix for vanishing gradients mentioned in the slides.
-6. **Feed-forward network (`self.ffn`)** — a small two-layer MLP applied to every position, matching the "feedforward layer houses most of the processing capacity" point from the slides.
-7. **Training loop** — repeatedly samples a random chunk of text, predicts the next character for every position, measures the error with cross-entropy loss, and updates the weights with the AdamW optimizer.
-8. **`generate()`** — after training, feeds in a short prompt (`"the cat"`) and repeatedly predicts one new character at a time, sampling from the predicted probability distribution — the same "autoregressive, one token at a time" process described in the Week 3 slides.
-
-## My work
-
-- [notes.md](../Course-Notes/week-02-transformers-and-attention/notes.md) — my notes
-- **Group work — Lab sheet 2 ("The Forgetful Student"):** our group designed **PackWise**, a smart packing companion that reads a student's timetable, builds a daily packing list from it, and reminds them before they leave.
-  - [group-activity/group-members.md](group-activity/group-members.md) — group members and roles
-  - [group-activity/activity-outcomes.md](group-activity/activity-outcomes.md) — what we designed and delivered
-  - [group-activity/discussion-summary.md](group-activity/discussion-summary.md) — summary of the group discussion
-  - [group-activity/Packwise.pptx](group-activity/Packwise.pptx) — presentation slides
-  - [group-activity/packwise_app_flow.png](group-activity/packwise_app_flow.png) — app flow diagram
-  - [group-activity/PackWise App.html](group-activity/PackWise%20App.html) — interactive app prototype (open in a browser)
-- [reflection.md](../Course-Notes/week-02-transformers-and-attention/reflection.md) — my reflection
+- [notes.md](../Course-Notes/week-02-transformers-and-attention/notes.md) · [reflection.md](../Course-Notes/week-02-transformers-and-attention/reflection.md)

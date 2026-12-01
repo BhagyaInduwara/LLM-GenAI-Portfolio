@@ -121,7 +121,18 @@ Open the notebooks in order. Notebook 01 types into Calculator and Notepad, so d
 
 - **Part D:** run notebook 04 after creating `credentials.json` (steps in the notebook).
 - **Part E (n8n) and the Intelligent University Assistant exercise:** these are built in the n8n web editor (Docker),
-  not in notebooks.
+  not in notebooks. Steps:
+  1. Start **Docker Desktop**, then in PowerShell:
+     ```
+     docker volume create n8n_data
+     docker run -d --name n8n --restart unless-stopped -p 5678:5678 -e GENERIC_TIMEZONE=Asia/Colombo -e TZ=Asia/Colombo -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+     ```
+  2. Open <http://localhost:5678/> and create the owner account.
+  3. New workflow: **Chat Trigger** → **AI Agent**. Attach an **Ollama Chat Model** sub-node with base URL
+     `http://host.docker.internal:11434` and model `llama3.2:3b`, then set the agent's system message.
+  4. Add **Google Calendar** tool nodes ("Get many events" and "Create an event") with a Google OAuth credential.
+  5. Test in the chat panel, then **export the workflow** (⋯ → Download) and save the JSON to `notebooks/`, with
+     screenshots of the workflow and a test chat in `screenshots/`.
 
 ## Resources (from lecturer)
 

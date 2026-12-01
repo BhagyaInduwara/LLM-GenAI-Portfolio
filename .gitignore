@@ -37,3 +37,9 @@ chroma_db/
 *.db
 credentials.json
 token.json
+
+# Datasets and model outputs created by running the lab notebooks
+sentiment_labelled_sentences.zip
+sentiment labelled sentences/
+__MACOSX/
+campus_essentials_lora/
