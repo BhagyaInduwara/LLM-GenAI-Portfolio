@@ -18,7 +18,7 @@ Calendar (Part D).
 | [01_tool_agent.ipynb](notebooks/01_tool_agent.ipynb) | Part A + Exercise | The 8 lab-sheet steps: check the model, install, import, initialise the LLM, create a calculator tool, register it with `bind_tools`, write the agent loop, test. Then 5 more tools (date/time, Notepad, file search, file creation, system info) and the 6 test queries. |
 | [02_memory_agent.ipynb](notebooks/02_memory_agent.ipynb) | Part B | SQLite long-term memory. The agent has a calculator and a `memory_search` tool. Compares a conversation without memory and with memory, and shows memory surviving a restart. |
 | [03_rag_agent.ipynb](notebooks/03_rag_agent.ipynb) | Part C | Adds a `rag_search` tool that reuses the Lab 05 RAG pipeline (Qwen3 embeddings + ChromaDB + cross-encoder rerank). The agent has 3 tools. |
-| [04_google_calendar_agent.ipynb](notebooks/04_google_calendar_agent.ipynb) | Part D | `create_calendar_event` and `get_today_schedule` tools using the Google Calendar API with OAuth. |
+| [04_google_calendar_agent.ipynb](notebooks/04_google_calendar_agent.ipynb) | Part D | `create_calendar_event` and `get_today_schedule` tools with two interchangeable backends: the **Google Calendar API** (OAuth), used when `credentials.json` is present, and a **local iCalendar file** (`agent_calendar.ics`, standard RFC 5545 format) otherwise. Google Cloud asked for a payment card, so the run used the local backend, and the `.ics` file was imported into Google Calendar. |
 | [agent_app.py](notebooks/agent_app.py) | Demo app | A Streamlit chat app around the agent, running fully locally on `llama3.2:3b`. It has 7 tools (university RAG, SQLite memory, calculator, date/time, system info, save/search notes), shows every tool call under the answer, and has a sidebar with tool on/off switches, example prompts and the stored memories. See [Demo app](#demo-app). |
 | [agent_core.py](notebooks/agent_core.py) | Shared | The pieces notebooks 02–04 reuse: safe calculator, SQLite `Memory`, and the `run_agent` loop. |
 
@@ -76,9 +76,19 @@ The LLM never runs code itself. It only sees each tool's name, docstring and arg
 | 1 book 10 days late, fine? | `rag_search` | Gave the rate (LKR 50/book/day) but not the total LKR 500 ⚠️ |
 | What time does the cafeteria close? | `rag_search` | "The documents do not cover this" ✅ (no made-up answer) |
 
-**Part D:** needs your own Google credentials (setup steps are in the notebook) and hasn't been run yet.
+**Part D: calendar agent** (real run, local iCalendar backend; outputs saved in the notebook)
 
-<!-- Add a screenshot of the Google Calendar events created in Part D to screenshots/. -->
+| Request | Tool call | Result |
+|---|---|---|
+| Create an event called LLM Lab Revision tomorrow at 10:00 for 2 hours | `create_calendar_event(date='2026-12-03', start_time='10:00', duration_minutes=120)` | Event created ✅ ("tomorrow" correctly resolved to 3 Dec) |
+| Add a meeting with my capstone supervisor today at 16:30 for 30 minutes | `create_calendar_event(date='2026-12-02', start_time='16:30', duration_minutes=30)` | Event created ✅ |
+| What is on my schedule today? | `get_today_schedule()` → `16:30 - Meeting with Capstone Supervisor` | Correct ✅ (tomorrow's event correctly not listed) |
+
+The agent wrote [`notebooks/agent_calendar.ics`](notebooks/agent_calendar.ics), with times stored in UTC (10:00 in
+Colombo = `043000Z`). Importing it into Google Calendar (calendar.google.com → Settings → Import & export → Import)
+shows both events in the real calendar.
+
+<!-- Add a screenshot of the imported events in Google Calendar to screenshots/partD_calendar.png. -->
 
 ## Observations
 
@@ -102,6 +112,9 @@ The LLM never runs code itself. It only sees each tool's name, docstring and arg
 7. **Remaining errors:** the model doesn't always finish a multi-step calculation (the 10-day fine). It sometimes calls
    `memory_search` when the user simply states a fact. And it read "Which year am I in?" as the calendar year (2026)
    rather than the year of study, even though memory said "third year".
+   In Part D, after successfully creating "LLM Lab Revision", the model's reply said "Today's schedule is empty".
+   The action was right, but the sentence describing it was wrong, so tool results should be shown to the user
+   directly rather than trusted to the model's summary.
 8. **Multi-step chains are beyond a 3B model.** In the demo app (7 tools), "If I return 2 library books 3 days late,
    how much is the fine?" needs two steps: look up the rate with `rag_search`, then calculate. The model usually
    skipped the lookup and calculated with a guessed rate, giving answers like LKR 6, LKR 60, LKR 110 and LKR 300
@@ -166,7 +179,8 @@ Open the notebooks in order. Notebook 01 types into Calculator and Notepad, so d
 
 ## Not done yet
 
-- **Part D:** run notebook 04 after creating `credentials.json` (steps in the notebook).
+- **Part D with the Google Calendar API:** the notebook switches to it automatically once a `credentials.json` from
+  Google Cloud is placed in `notebooks/`. This wasn't possible here because Google Cloud asked for a payment card.
 - **Part E (n8n) and the Intelligent University Assistant exercise:** these are built in the n8n web editor (Docker),
   not in notebooks. Steps:
   1. Start **Docker Desktop**, then in PowerShell:
