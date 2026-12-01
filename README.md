@@ -4,7 +4,10 @@ Module: PUSL3205 — Large Language Models and Generative AI · NSBM Green Unive
 
 ## About
 
-<!-- A couple of sentences about you and this module — fill this in. -->
+This is my individual practical portfolio for PUSL3205 (student number 10965236). It documents the six laboratory
+sessions of the module, from a classical machine-learning baseline to building, fine-tuning, grounding (RAG) and
+extending (agents) language models. Each lab has its code, notebooks with saved outputs, results, observations and
+learning outcomes. All models in Labs 05 and 06 run locally on a laptop CPU through Ollama.
 
 ## Labs
 

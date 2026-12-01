@@ -32,4 +32,12 @@ API key never reaches the browser. The data is demo data stored in the browser.
 
 ## How we used the LLM
 
-<!-- What did you ask the LLM to help with (naming, features, user personas, the mock-up)? What did it suggest that you kept, and what did you change or reject? -->
+As the lab sheet asked, we used an LLM as a **product-development partner**:
+- **Brainstorming:** exploring product ideas and features for the "Forgetful Student" problem, alongside our own
+  individual ideas.
+- **Refining:** turning the chosen idea into a clear concept with a name, key features and a target user.
+- **Prototyping:** generating the HTML UI design ([PackWise App.html](PackWise%20App.html)) from our paper sketches
+  and flow diagram.
+
+The LLM was useful for producing many ideas and a working UI quickly. The decisions (which idea to build, which
+features mattered, and who the product is for) stayed with the group.

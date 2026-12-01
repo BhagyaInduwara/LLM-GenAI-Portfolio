@@ -44,8 +44,16 @@ Group members and roles: [group-members.md](group-activity/group-members.md).
 
 ## Observations
 
-<!-- From your group material: what the LLM was good at (e.g. generating many ideas and names quickly), where its
-suggestions were generic or impractical and the group had to decide, and feedback from the presentation. -->
+1. **The LLM is fast at breadth.** It quickly produced many ideas, feature lists and a working HTML UI, which would
+   have taken the group much longer by hand.
+2. **The group was needed for judgement.** Choosing the idea, deciding which features mattered for a real student,
+   and keeping the product simple were group decisions. The LLM gives options, not priorities.
+3. **Starting on paper helped.** Sketching the UI and the flow diagram ourselves first gave the LLM clear input, so
+   the generated UI matched what we wanted instead of a generic design.
+4. **Working individually first, then together, gave better ideas.** Each member proposing a solution before
+   discussing produced more variety than brainstorming together from the start.
+5. **It's a real LLM use case.** The final app uses an LLM inside the product too (the Assistant tab, on Llama 3.3
+   70B): the same technology used to design the product became one of its features.
 
 ## Learning outcomes
 
