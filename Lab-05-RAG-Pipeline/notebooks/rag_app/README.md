@@ -14,6 +14,8 @@ cd "Lab-05-RAG-Pipeline/notebooks/rag_app"
 python rag_pipeline.py   # terminal chat over the PDFs in documents/
 # or
 python -m streamlit run app.py   # browser chat: upload your own PDFs
+# or
+python -m streamlit run rag_demo_app.py   # demo: chat over documents/ with sources, rerank on/off, top-k
 ```
 
 Ollama has to be running (the Ollama desktop app, or `ollama serve`). Type `exit` to quit the terminal chat. Streamlit opens at http://localhost:8501.

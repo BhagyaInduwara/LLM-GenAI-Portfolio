@@ -28,6 +28,7 @@ QUERYING (every question)       question → embed → top-20 similar chunks →
 | Build RAG pipeline | [rag_pipeline.py](notebooks/rag_app/rag_pipeline.py) | Terminal chat: `Ask a university question (or exit):` |
 | **Task:** more PDFs + user uploads | [app.py](notebooks/rag_app/app.py) | Streamlit app. Users upload their own PDFs, which are indexed into a separate in-memory store per session, so one user's files never mix with another's. |
 | Extension: reranking | [compare_rerank.py](notebooks/rag_app/compare_rerank.py) | A cross-encoder (`ms-marco-MiniLM-L-6-v2`) re-scores the 20 vector-search candidates by reading each (question, chunk) pair together |
+| Demo app | [rag_demo_app.py](notebooks/rag_app/rag_demo_app.py) | Streamlit chat over the university documents. Each answer shows its **sources** (PDF, page, rerank score, chunk text), and the sidebar switches reranking on/off and sets top-k live. Answers stream from the local Llama 3.2. |
 | Group activity (Group 5) | [multilingual_rag/](notebooks/multilingual_rag/) | Multilingual RAG: 12 questions × English/Sinhala/Tamil, 3 embedding models, cross-lingual vs translated queries |
 
 All settings (models, chunk size, top-k, reranking on/off) are in `.env` (template: [.env.example](notebooks/rag_app/.env.example)).
@@ -51,6 +52,23 @@ Answer: I don't know.
 
 Both answers match the source PDFs. The third question isn't covered by the documents, so the model says
 "I don't know" instead of inventing a name: the grounding prompt is working.
+
+**Demo app** (`python -m streamlit run rag_demo_app.py` in `notebooks/rag_app`). Tested with Streamlit's `AppTest`
+against the real local model:
+
+| Question | Answer | Top source (rerank score) |
+|---|---|---|
+| What attendance do I need to sit the final exam? | 80% in lectures, practicals and tutorials ✅ | Examination Regulations (6.00) |
+| How many books can an undergraduate borrow? | 5 books for 14 days ✅ | Library Regulations (5.61) |
+| What is the penalty for not declaring GenAI usage? | Academic misconduct; zero marks to expulsion ✅ | GenAI Policy (8.67) |
+| What research topics can I choose for my capstone? | All 3 research areas ✅ | Capstone Guidelines (4.08) |
+| What is the deadline to submit an academic appeal? | Within 14 working days ✅ | Examination Regulations (2.23) |
+| Who is the Vice Chancellor? | "I don't know." ✅ | Every chunk scored about −11, so nothing relevant |
+
+Switching reranking **off** in the sidebar and asking the capstone question again gives only 1 of the 3 research
+areas. The reranking result in section 2 below can be reproduced live in the app.
+
+<!-- Add a screenshot of the demo app (with a "Sources" box expanded) to screenshots/rag_demo_app.png. -->
 
 **2. Reranking: before vs after** (6 questions; full table in [rag_app/README.md](notebooks/rag_app/README.md#before-vs-after-results))
 - Same correct answer on 4 questions, **better answer on 2**.
