@@ -22,7 +22,8 @@ What we did:
 1. Discussed the problem and real examples from the group ([discussion-summary.md](group-activity/discussion-summary.md)).
 2. Used an LLM to generate and refine product ideas, names and features.
 3. Chose and designed **PackWise**: a smart packing companion that reads a student's timetable, builds a daily packing list from it, and reminds them before they leave.
-4. Built the deliverables: slides, an app-flow diagram and an interactive prototype.
+4. Built the deliverables: slides, an app-flow diagram, an interactive prototype, and a working web app
+   ([PackWise repository](https://github.com/BhagyaInduwara/PackWise)).
 5. Presented the concept to the class (2–3 minutes).
 
 Group members and roles: [group-members.md](group-activity/group-members.md).
@@ -34,6 +35,7 @@ Group members and roles: [group-members.md](group-activity/group-members.md).
 | Presentation slides | [Packwise.pptx](group-activity/Packwise.pptx) |
 | App flow diagram | [packwise_app_flow.png](group-activity/packwise_app_flow.png) |
 | Interactive prototype (open in a browser) | [PackWise App.html](group-activity/PackWise%20App.html) |
+| Working web app: Next.js, with an AI Assistant on Llama 3.3 70B via OpenRouter | [github.com/BhagyaInduwara/PackWise](https://github.com/BhagyaInduwara/PackWise) |
 | Product outcome (concept, features, target user) | [activity-outcomes.md](group-activity/activity-outcomes.md) |
 
 ![PackWise app flow](group-activity/packwise_app_flow.png)

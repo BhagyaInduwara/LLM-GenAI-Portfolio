@@ -8,12 +8,18 @@
 
 A smart packing companion that reads a student's timetable, builds a daily packing list from it, and reminds them before they leave.
 
-- **Target user:** <!-- e.g. university students with a varied weekly timetable -->
+- **Target user:** forgetful university students who rush between lectures, labs and activities.
 - **Key features:**
-  - Reads the student's timetable
-  - Builds a packing list for each day from it
+  - Builds a daily "what to bring" checklist from the student's timetable, emails and habits
+  - Today and Schedule views of the day's classes and items
   - Sends a reminder before the student leaves
-  - <!-- any other features from the slides -->
+  - **AI Assistant:** a chat tab where students ask about their day; an LLM answers using their current timetable and checklist as context
+  - **Integrations:** switches to connect data sources (Google Drive, university email, LMS, calendar, weather)
+  - Works on phone (bottom tabs) and desktop (sidebar)
+
+**Working app:** [github.com/BhagyaInduwara/PackWise](https://github.com/BhagyaInduwara/PackWise), built with Next.js, React,
+TypeScript and Tailwind CSS. The Assistant calls Llama 3.3 70B through OpenRouter from a server-side route, so the
+API key never reaches the browser. The data is demo data stored in the browser.
 
 ## Deliverables
 
@@ -22,6 +28,7 @@ A smart packing companion that reads a student's timetable, builds a daily packi
 | [Packwise.pptx](Packwise.pptx) | Presentation slides |
 | [packwise_app_flow.png](packwise_app_flow.png) | App flow diagram |
 | [PackWise App.html](PackWise%20App.html) | Interactive app prototype (open in a browser) |
+| [PackWise repository](https://github.com/BhagyaInduwara/PackWise) | Working web app (Next.js) with the AI Assistant |
 
 ## How we used the LLM
 
