@@ -43,3 +43,6 @@ sentiment_labelled_sentences.zip
 sentiment labelled sentences/
 __MACOSX/
 campus_essentials_lora/
+
+# Lab 06 demo app: notes the agent saves
+Lab-06-AI-Agents/notebooks/agent_notes/

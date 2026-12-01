@@ -19,6 +19,7 @@ Calendar (Part D).
 | [02_memory_agent.ipynb](notebooks/02_memory_agent.ipynb) | Part B | SQLite long-term memory. The agent has a calculator and a `memory_search` tool. Compares a conversation without memory and with memory, and shows memory surviving a restart. |
 | [03_rag_agent.ipynb](notebooks/03_rag_agent.ipynb) | Part C | Adds a `rag_search` tool that reuses the Lab 05 RAG pipeline (Qwen3 embeddings + ChromaDB + cross-encoder rerank). The agent has 3 tools. |
 | [04_google_calendar_agent.ipynb](notebooks/04_google_calendar_agent.ipynb) | Part D | `create_calendar_event` and `get_today_schedule` tools using the Google Calendar API with OAuth. |
+| [agent_app.py](notebooks/agent_app.py) | Demo app | A Streamlit chat app around the agent, running fully locally on `llama3.2:3b`. It has 7 tools (university RAG, SQLite memory, calculator, date/time, system info, save/search notes), shows every tool call under the answer, and has a sidebar with tool on/off switches, example prompts and the stored memories. See [Demo app](#demo-app). |
 | [agent_core.py](notebooks/agent_core.py) | Shared | The pieces notebooks 02–04 reuse: safe calculator, SQLite `Memory`, and the `run_agent` loop. |
 
 **How the agent works (the ReAct loop from the Week 6 slides):**
@@ -101,6 +102,45 @@ The LLM never runs code itself. It only sees each tool's name, docstring and arg
 7. **Remaining errors:** the model doesn't always finish a multi-step calculation (the 10-day fine). It sometimes calls
    `memory_search` when the user simply states a fact. And it read "Which year am I in?" as the calendar year (2026)
    rather than the year of study, even though memory said "third year".
+8. **Multi-step chains are beyond a 3B model.** In the demo app (7 tools), "If I return 2 library books 3 days late,
+   how much is the fine?" needs two steps: look up the rate with `rag_search`, then calculate. The model usually
+   skipped the lookup and calculated with a guessed rate, giving answers like LKR 6, LKR 60, LKR 110 and LKR 300
+   across runs. Rewording the system prompt and the calculator's description didn't fix it, and neither did reducing
+   the app to 2–3 tools. Single-step tasks were reliable (all 9 demo examples), so the app's examples stick to those.
+   Chaining tools needs a larger model, or a fixed workflow where the code, not the model, decides the order.
+
+## Demo app
+
+A small chat application that shows the agent working, built with Streamlit (as in Lab 05) on the local `llama3.2:3b`.
+
+```
+cd Lab-06-AI-Agents/notebooks
+python -m streamlit run agent_app.py
+```
+
+- **Chat:** type a request, or click one of the example prompts in the sidebar.
+- **🔧 Agent steps:** under each answer, an expandable box lists every tool call the agent made: tool name,
+  arguments, and the result it observed. This is the ReAct loop made visible.
+- **Sidebar:** switch tools on and off, see what's stored in long-term memory, and clear the chat or the memory.
+- **Safe by design:** the note tools can only read and write `notebooks/agent_notes/` (titles are sanitised so a name
+  like `../x` can't escape it), the calculator never uses `eval()`, and only statements about the user ("My name
+  is…", "I'm…") are saved to memory.
+
+**Tested** with Streamlit's `AppTest` (the real app script and the real local model) on all 9 example prompts:
+
+| Example | Tool used | Answer |
+|---|---|---|
+| What attendance do I need to sit the final exam? | `rag_search` | 80% in lectures, practicals and tutorials ✅ |
+| How many books can an undergraduate borrow, and for how long? | `rag_search` | 5 books for 14 days, renewable twice online ✅ |
+| My name is Alex and I'm a final year student. | (saved to memory) | "Nice to meet you, Alex!" ✅ |
+| What is my name? | `memory_search` | "You are Alex, a final year student." ✅ |
+| What is 15% of 1500? | `calculator` (`15 / 100 * 1500`) | 225 ✅ |
+| Save a note called exam prep: revise RAG and agents on Friday | `save_note` | Saved ✅ |
+| What notes do I have? | `search_notes` | "exam prep: revise RAG and agents on Friday" ✅ |
+| What's the date today? | `get_current_datetime` | Tuesday, 01 December 2026 ✅ |
+| Show my computer specifications | `get_system_info` | Windows 11, 4 cores / 8 threads, 15.8 GB ✅ |
+
+<!-- Add a screenshot of the app (with an "Agent steps" box expanded) to screenshots/demo_app.png. -->
 
 ## Learning outcomes
 

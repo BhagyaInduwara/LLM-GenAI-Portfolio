@@ -58,7 +58,8 @@ def evaluate_expression(expression):
 
 @tool
 def calculator(expression: str) -> str:
-    """Calculate a mathematical expression, e.g. '25 * 4' or '(5 * 3) * 50'."""
+    """Calculate a mathematical expression, e.g. '25 * 4' or '(5 * 3) * 50'.
+    Write percentages as division: 15% of 1500 is '15 / 100 * 1500'."""
     return str(evaluate_expression(expression))
 
 
@@ -155,12 +156,15 @@ def parse_raw_tool_call(text, tool_names):
         return None
     return {"name": name.group(1), "args": args}
 
-def run_agent(llm, tools, user_message, system_prompt, history=None, max_steps=6, verbose=True):
+def run_agent(llm, tools, user_message, system_prompt, history=None, max_steps=6, verbose=True,
+              on_tool_call=None):
     """Reason -> act -> observe loop (ReAct).
 
     The LLM either answers directly or asks for one or more tool calls. Each
     requested tool is run and its result sent back as a ToolMessage, and the
     LLM is called again with the result, until it gives a final answer.
+    on_tool_call(name, args, result), if given, is called after every tool run
+    (the demo app uses it to show the agent's steps).
     """
     tools_by_name = {t.name: t for t in tools}
     llm_with_tools = llm.bind_tools(tools)
@@ -185,6 +189,8 @@ def run_agent(llm, tools, user_message, system_prompt, history=None, max_steps=6
                 result = f"Tool error: {error}"
             if verbose:
                 print(f"  [tool] {call['name']}({call['args']}) -> {str(result)[:200]}")
+            if on_tool_call:
+                on_tool_call(call["name"], call["args"], str(result))
             messages.append(ToolMessage(str(result), tool_call_id=call["id"]))
 
     return "Stopped: the agent did not finish within the step limit."
