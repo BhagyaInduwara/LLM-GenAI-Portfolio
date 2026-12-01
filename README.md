@@ -26,10 +26,15 @@ Overall reflection: [Final-Reflection.md](Final-Reflection.md)
 
 Weekly lecture notes, reflections, lecturer resources, the daily log and the reading list are in [Course-Notes/](Course-Notes/README.md).
 
-## Daily Log
+## Weekly Log
 
 <!-- LOG-START -->
-- [2026-10-15](Course-Notes/logs/2026-10-15.md) — Set up portfolio repo structure; organised Weeks 1-3 resources and wrote week READMEs
+- **Week 1 — NLP Foundations:** built a sentiment classifier with Bag-of-Words and Logistic Regression ([Lab 01](Lab-01-Machine-Learning/README.md))
+- **Week 2 — Transformers and Attention:** group activity designing PackWise with an LLM as a product-development partner ([Lab 02](Lab-02-LLM-Everyday-Life/README.md))
+- **Week 3 — LLM Internals and Pre-training:** built and trained a tiny Transformer language model from scratch ([Lab 03](Lab-03-Tiny-Transformer/README.md))
+- **Week 4 — Fine-Tuning:** fine-tuned Qwen2.5-0.5B with LoRA on a custom Q&A dataset ([Lab 04](Lab-04-Fine-Tune/README.md))
+- **Week 5 — RAG:** built a local RAG pipeline with reranking, plus the multilingual RAG group activity ([Lab 05](Lab-05-RAG-Pipeline/README.md))
+- **Week 6 — AI Agents:** built tool-using agents with memory, RAG and calendar tools on a local LLM ([Lab 06](Lab-06-AI-Agents/README.md))
 <!-- LOG-END -->
 
 ## Skills & Tools
@@ -38,6 +43,8 @@ Weekly lecture notes, reflections, lecturer resources, the daily log and the rea
 - NLTK, scikit-learn
 - Pandas, NumPy, Matplotlib, Seaborn
 - PyTorch
-- Hugging Face Datasets, Transformers, PEFT (LoRA/QLoRA)
+- Hugging Face Datasets, Transformers, PEFT (LoRA/QLoRA), TRL
 - Gradio, Streamlit
-- LangChain, Ollama, ChromaDB, sentence-transformers
+- LangChain, Ollama, ChromaDB, sentence-transformers (embeddings and cross-encoder reranking)
+- Tool-calling agents, SQLite memory, pyautogui
+- Jupyter, Git and GitHub
